@@ -304,6 +304,12 @@
       "style": "line",
       "status": "approved"
     },
+    "puzzle": {
+      "src": "tabler",
+      "style": "line",
+      "status": "approved",
+      "note": "Modules, extensions, integrations"
+    },
     "radar": {
       "src": "tabler",
       "style": "line",
@@ -394,6 +400,11 @@
       "style": "line",
       "status": "approved",
       "note": "Status: danger, in --danger-fg"
+    },
+    "youtube": {
+      "src": "tool",
+      "style": "solid",
+      "status": "approved"
     }
   },
   "live": {
@@ -622,8 +633,8 @@
       "match": "tool"
     },
     "logo-youtube": {
-      "use": null,
-      "match": "gap"
+      "use": "youtube",
+      "match": "tool"
     },
     "logo-bluesky": {
       "use": "bluesky",
@@ -638,8 +649,8 @@
       "match": "gap"
     },
     "logo-flower": {
-      "use": null,
-      "match": "gap"
+      "use": "puzzle",
+      "match": "exact"
     },
     "search-outline": {
       "use": "search",

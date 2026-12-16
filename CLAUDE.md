@@ -81,7 +81,7 @@ build (`src/tokens/v2/tokens.css`, generated) and v1's frozen `src/tokens/tokens
 
 `stylelint.config.js` fails on any raw hex, named color or `rgb()`/`hsl()` literal on a color
 property (`npm run lint`). CI runs it with `tokens:check` on every PR (`.github/workflows/lint.yml`)
-and before every deploy (`deploy.yml`). WebGL needs numbers, so embeds take colors from the
+and in every Cloudflare Pages build, which stops the deploy on a failure (*Deploying*). WebGL needs numbers, so embeds take colors from the
 JS token output (`brand-colors.js`), never hand-typed hex. If a color isn't covered, add a
 token first.
 
@@ -95,7 +95,7 @@ tool marks stay fills. A name missing from the set fails the build. `icons/READM
 
 ## Brand graphics (`<om-diamond>`, `<om-stream>`, `<om-mesh>`)
 
-Framework-free web components in `public/embeds/`, served at `/embeds/*` with open CORS. Each
+Framework-free web components in `embeds/`, served stamped at `/embeds/*` with open CORS. Each
 is independent and self-cleans. Colors come from `brand-colors.js`; an element with
 `data-follow` takes token colors at run time (see the examples' `FOLLOW_JS`). The hover-card
 colorflow and diagram pulses are components (`components/card-flow.js` on the shared renderer
@@ -129,6 +129,13 @@ existing projects. The review rounds and page reviews were removed 2026-10-29; t
 
 ## Deploying
 
-`npm run build` → `dist/`. Deploys are manual (Wrangler to Cloudflare Pages), built from a
-clean checkout of the pushed commit. Previews go to a branch alias; production only on an
-explicit go.
+Cloudflare Pages builds from this repository (Git integration; no deploy token in GitHub).
+The build command is set in the Cloudflare Pages dashboard, not in this repository: it first
+scrubs the GitHub clone credential from the checkout, then runs
+`npm ci && npm run build:pages`: `tokens:check`, `lint` and `build` → `dist/`, so a failing
+check stops the deploy (`lint.yml` runs the same checks and a production build on every pull
+request). Production changes only when `main` changes (a merged pull request, or a direct
+push by a design maintainer), on an explicit go. Previews are off on purpose (since
+2026-11-29): a branch's `wrangler.toml` could defeat the scrub, so no branch or pull request
+gets a `*.pages.dev` preview. Check a change locally with `npm run build:review` (drafts
+shown, `OMDS_DRAFTS=1`).

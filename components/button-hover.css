@@ -39,7 +39,11 @@
   opacity: 0; transition: opacity var(--transition-base);
 }
 .btn-flow--glow { z-index: -2; filter: blur(8px); }
-.btn-flow--fill { z-index: -1; }
+/* The fill clips to the button's corners by a mask too: Safari doesn't clip its
+   moving, blended layers to overflow + border-radius alone, and fills a square.
+   -webkit- first: a minifier that keeps one of the pair keeps the standard one.
+   The glow isn't masked; it spreads outside the button. */
+.btn-flow--fill { z-index: -1; -webkit-mask-image: linear-gradient(var(--black) 0 0); mask-image: linear-gradient(var(--black) 0 0); }
 .btn.has-flow:is(:hover, :focus-visible) .btn-flow--fill { opacity: 1; }
 .btn.has-flow:is(:hover, :focus-visible) .btn-flow--glow { opacity: 0.3; }
 
@@ -92,6 +96,8 @@
 .btn-icon-glow { z-index: -1; filter: blur(6px); }
 :is(.btn-icon-glow, .btn-icon-tone) > svg { width: 1.25em; height: 1.25em; }
 :is(.btn-icon-glow, .btn-icon-tone) :is(path, circle, rect, line, polyline, polygon, ellipse) { stroke: var(--btn-tone); }
+/* A solid icon (a tool mark: fill="currentColor", no stroke) takes the two-tone as its fill, not an outline. */
+:is(.btn-icon-glow, .btn-icon-tone) > svg[fill="currentColor"] :is(path, circle, rect, line, polyline, polygon, ellipse) { fill: var(--btn-tone); stroke: none; }
 .btn--icon.has-tone:is(:hover, :focus-visible):not([data-interaction="minimal"] *) > svg { opacity: 0; transition-duration: var(--duration-fast); }
 .btn--icon.has-tone:is(:hover, :focus-visible):not([data-interaction="minimal"] *) .btn-icon-tone { opacity: 1; transition-duration: var(--duration-fast); }
 .btn--icon.has-tone:is(:hover, :focus-visible):not([data-interaction="minimal"] *) .btn-icon-glow { opacity: 0.25; transition-duration: var(--duration-fast); }
